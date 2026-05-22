@@ -1,0 +1,8 @@
+.github/**
+.gitignore
+.vscodeignore
+node_modules/**
+**/*.map
+**/*.ts
+examples/**
+test/**

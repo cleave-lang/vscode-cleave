@@ -1,0 +1,56 @@
+{
+  "name": "vscode-cleave",
+  "displayName": "Cleave",
+  "description": "Syntax highlighting and language configuration for the Cleave programming language (.cv files).",
+  "version": "0.1.0",
+  "publisher": "cleave-lang",
+  "license": "Apache-2.0",
+  "icon": "icons/cleave.png",
+  "homepage": "https://cleavelang.org",
+  "bugs": {
+    "url": "https://github.com/cleave-lang/cleave/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/cleave-lang/vscode-cleave.git"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Programming Languages"],
+  "keywords": ["cleave", "blockchain", "language", "syntax"],
+  "galleryBanner": {
+    "color": "#0a0a0b",
+    "theme": "dark"
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "cleave",
+        "aliases": ["Cleave", "cleave"],
+        "extensions": [".cv"],
+        "configuration": "./language-configuration.json",
+        "icon": {
+          "light": "./icons/cleave.png",
+          "dark": "./icons/cleave.png"
+        }
+      }
+    ],
+    "grammars": [
+      {
+        "language": "cleave",
+        "scopeName": "source.cleave",
+        "path": "./syntaxes/cleave.tmLanguage.json"
+      }
+    ]
+  },
+  "scripts": {
+    "package": "vsce package --no-dependencies",
+    "publish:vsce": "vsce publish --no-dependencies",
+    "publish:ovsx": "ovsx publish --no-dependencies"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^3.2.0",
+    "ovsx": "^0.10.0"
+  }
+}

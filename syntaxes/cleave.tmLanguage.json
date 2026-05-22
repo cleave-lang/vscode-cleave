@@ -1,0 +1,281 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Cleave",
+  "scopeName": "source.cleave",
+  "fileTypes": ["cv"],
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#declarations" },
+    { "include": "#statements" },
+    { "include": "#expressions" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.double-slash.cleave",
+          "match": "//.*$"
+        },
+        {
+          "name": "comment.block.cleave",
+          "begin": "/\\*",
+          "end": "\\*/"
+        }
+      ]
+    },
+
+    "declarations": {
+      "patterns": [
+        {
+          "comment": "chain Name {",
+          "match": "\\b(chain)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": { "name": "keyword.declaration.chain.cleave" },
+            "2": { "name": "entity.name.type.cleave" }
+          }
+        },
+        {
+          "comment": "module Name {",
+          "match": "\\b(module)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": { "name": "keyword.declaration.module.cleave" },
+            "2": { "name": "entity.name.type.cleave" }
+          }
+        },
+        {
+          "comment": "protocol Name [implements Super] {",
+          "match": "\\b(protocol)\\s+([A-Za-z_][A-Za-z0-9_]*)(?:\\s+(implements)\\s+([A-Za-z_][A-Za-z0-9_]*))?",
+          "captures": {
+            "1": { "name": "keyword.declaration.protocol.cleave" },
+            "2": { "name": "entity.name.type.cleave" },
+            "3": { "name": "keyword.other.implements.cleave" },
+            "4": { "name": "entity.name.type.cleave" }
+          }
+        },
+        {
+          "comment": "pure/view fn name(",
+          "match": "\\b(?:(pure|view)\\s+)?(fn)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": { "name": "storage.modifier.cleave" },
+            "2": { "name": "keyword.declaration.function.cleave" },
+            "3": { "name": "entity.name.function.cleave" }
+          }
+        },
+        {
+          "comment": "effect name(",
+          "match": "\\b(effect)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": { "name": "keyword.declaration.effect.cleave" },
+            "2": { "name": "entity.name.function.cleave" }
+          }
+        },
+        {
+          "comment": "event name(",
+          "match": "\\b(event)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": { "name": "keyword.declaration.event.cleave" },
+            "2": { "name": "entity.name.function.cleave" }
+          }
+        },
+        {
+          "comment": "state name: Type",
+          "match": "\\b(state)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": { "name": "keyword.declaration.state.cleave" },
+            "2": { "name": "variable.other.member.cleave" }
+          }
+        },
+        {
+          "comment": "gas name = ...",
+          "match": "\\b(gas)\\s+([A-Za-z_][A-Za-z0-9_]*)\\s*=",
+          "captures": {
+            "1": { "name": "keyword.declaration.gas.cleave" },
+            "2": { "name": "variable.other.member.cleave" }
+          }
+        },
+        {
+          "comment": "slash_on Evidence {",
+          "match": "\\b(slash_on)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": { "name": "keyword.declaration.slash-on.cleave" },
+            "2": { "name": "entity.name.type.cleave" }
+          }
+        },
+        {
+          "comment": "subsystem key in chain block",
+          "match": "^\\s*(consensus|gas|state|exec|da)\\s*:",
+          "captures": {
+            "1": { "name": "keyword.other.subsystem.cleave" }
+          }
+        },
+        {
+          "comment": "deferred trailing keyword on effect declarations",
+          "match": "\\b(deferred)\\b",
+          "captures": {
+            "1": { "name": "storage.modifier.cleave" }
+          }
+        }
+      ]
+    },
+
+    "statements": {
+      "patterns": [
+        {
+          "comment": "let binding",
+          "match": "\\b(let)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": { "name": "keyword.control.cleave" },
+            "2": { "name": "variable.other.cleave" }
+          }
+        },
+        {
+          "name": "keyword.control.cleave",
+          "match": "\\b(if|else|match|return|when|penalty|with)\\b"
+        }
+      ]
+    },
+
+    "expressions": {
+      "patterns": [
+        { "include": "#strings" },
+        { "include": "#numbers" },
+        { "include": "#booleans" },
+        { "include": "#characters" },
+        { "include": "#null" },
+        { "include": "#operators" },
+        { "include": "#path" },
+        { "include": "#call" },
+        { "include": "#generic-type" },
+        { "include": "#type-annotation" },
+        { "include": "#identifier" }
+      ]
+    },
+
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.cleave",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [
+            { "name": "constant.character.escape.cleave", "match": "\\\\." }
+          ]
+        }
+      ]
+    },
+
+    "characters": {
+      "patterns": [
+        {
+          "name": "string.quoted.single.cleave",
+          "match": "'(?:[^'\\\\]|\\\\.)'"
+        }
+      ]
+    },
+
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.hex.cleave",
+          "match": "\\b0[xX][0-9a-fA-F_]+\\b"
+        },
+        {
+          "name": "constant.numeric.binary.cleave",
+          "match": "\\b0[bB][01_]+\\b"
+        },
+        {
+          "name": "constant.numeric.decimal.cleave",
+          "match": "\\b[0-9][0-9_]*\\b"
+        }
+      ]
+    },
+
+    "booleans": {
+      "name": "constant.language.boolean.cleave",
+      "match": "\\b(true|false)\\b"
+    },
+
+    "null": {
+      "name": "constant.language.null.cleave",
+      "match": "\\bnull\\b"
+    },
+
+    "operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.arrow.cleave",
+          "match": "->|=>"
+        },
+        {
+          "name": "keyword.operator.path.cleave",
+          "match": "::"
+        },
+        {
+          "name": "keyword.operator.comparison.cleave",
+          "match": "==|!=|<=|>=|<|>"
+        },
+        {
+          "name": "keyword.operator.logical.cleave",
+          "match": "&&|\\|\\||!"
+        },
+        {
+          "name": "keyword.operator.arithmetic.cleave",
+          "match": "\\+|-|\\*|/|%"
+        },
+        {
+          "name": "keyword.operator.assignment.cleave",
+          "match": "="
+        }
+      ]
+    },
+
+    "path": {
+      "comment": "Scope::name path expressions",
+      "match": "\\b([A-Za-z_][A-Za-z0-9_]*)\\s*(::)\\s*([A-Za-z_][A-Za-z0-9_]*)",
+      "captures": {
+        "1": { "name": "entity.name.namespace.cleave" },
+        "2": { "name": "keyword.operator.path.cleave" },
+        "3": { "name": "variable.other.cleave" }
+      }
+    },
+
+    "call": {
+      "comment": "name( ... ) call site",
+      "match": "\\b([A-Za-z_][A-Za-z0-9_]*)(?=\\s*\\()",
+      "captures": {
+        "1": { "name": "entity.name.function.call.cleave" }
+      }
+    },
+
+    "generic-type": {
+      "comment": "Name<...> generic type heads",
+      "match": "\\b([A-Z][A-Za-z0-9_]*)(?=\\s*<)",
+      "captures": {
+        "1": { "name": "entity.name.type.cleave" }
+      }
+    },
+
+    "type-annotation": {
+      "comment": ": Type in let/state/param/return positions; rough heuristic by CapsId after a colon",
+      "match": "(?<=:)\\s*([A-Z][A-Za-z0-9_]*)",
+      "captures": {
+        "1": { "name": "entity.name.type.cleave" }
+      }
+    },
+
+    "identifier": {
+      "patterns": [
+        {
+          "comment": "CapitalizedName treated as a type by default",
+          "match": "\\b[A-Z][A-Za-z0-9_]*\\b",
+          "name": "entity.name.type.cleave"
+        },
+        {
+          "comment": "lowercase identifiers",
+          "match": "\\b[a-z_][A-Za-z0-9_]*\\b",
+          "name": "variable.other.cleave"
+        }
+      ]
+    }
+  }
+}
